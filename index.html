@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Añuri Reigneth Hub</title>
+<meta name="claude:search" content="Añuri Reigneth Hub: a phone-style app hub where visitors pick one of three games to play inside it: the Between Us conversation card game, the Boyfriend Application Form and the Girlfriend Application Form. Big colourful tiles open each game, with links to a YouTube playlist and Instagram. It looks like an app launcher or link-in-bio page for party games.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c2185b">
+<meta name="apple-mobile-web-app-title" content="Reigneth Hub">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff4ea,#1a0f1f);--ink:light-dark(#2a1430,#f7ecf3);--muted:light-dark(#7a6070,#c4aebd);--card:light-dark(#ffffff,#2a1a31);--line:light-dark(#f0dce4,#3b2744);
+  --felt:#1f5a3c;--rose:#c2185b;--blue:#1d4ed8;--gold:#f2c14e;
+  --display:"Young Serif",Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+[hidden]{display:none!important}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* home: launcher column */
+.home{max-width:520px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.head{display:flex;align-items:center;gap:14px;padding:4px 2px 6px}
+.avatar{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(from 200deg,var(--rose),var(--gold),var(--felt),var(--blue),var(--rose));padding:3px}
+.avatar span{width:100%;height:100%;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:400 26px var(--display)}
+.head h1{margin:0;font:400 clamp(26px,7vw,34px)/1.05 var(--display)}
+.head p{margin:2px 0 0;color:var(--muted);font-size:15px}
+</style>
+<main class="home" id="home">
+  <header class="head">
+    <div class="avatar" aria-hidden="true"><span>A</span></div>
+    <div><h1>Añuri Reigneth Hub</h1><p>Pick a game and start playing.</p></div>
+  </header>
+
+<style>
+/* game tiles */
+.tile{text-decoration:none;display:grid;grid-template-columns:1fr 132px;align-items:center;gap:8px;border:0;border-radius:24px;padding:20px 18px 20px 20px;text-align:left;cursor:pointer;color:#fff;position:relative;overflow:hidden;min-height:168px;transition:transform .15s}
+.tile:active{transform:scale(.98)}
+.tile small{font-size:13px;font-weight:700;opacity:.85}
+.tile b{display:block;font:400 clamp(25px,6.6vw,30px)/1.08 var(--display);margin:4px 0 6px;text-wrap:balance}
+.tile span{display:block;font-size:14px;line-height:1.4;opacity:.92}
+.tile em{display:inline-block;margin-top:12px;font-style:normal;font-weight:800;font-size:14px;background:#fff;border-radius:999px;padding:8px 16px}
+.t-bu{background:radial-gradient(130% 100% at 80% 20%,#2c7a52,var(--felt) 55%,#123d27)}
+.t-bu em{color:var(--felt)}
+.t-bf{background:linear-gradient(135deg,#e2337a,var(--rose) 55%,#8e0f45)}
+.t-bf em{color:var(--rose)}
+.t-gf{background:linear-gradient(135deg,#3b6cf0,var(--blue) 55%,#14329a)}
+.t-gf em{color:var(--blue)}
+/* card fan art */
+.fan{position:relative;height:130px}
+.fan i{position:absolute;left:30px;top:6px;width:76px;height:106px;border-radius:10px;border:2px solid var(--gold);display:grid;place-items:center;font:400 26px var(--display);color:var(--gold);font-style:normal;box-shadow:0 10px 20px -8px rgba(0,0,0,.5);
+  background-image:repeating-linear-gradient(45deg,transparent 0 7px,rgba(255,255,255,.1) 7px 8px),repeating-linear-gradient(-45deg,transparent 0 7px,rgba(255,255,255,.1) 7px 8px)}
+.fan i:nth-child(1){background-color:#141416;transform:rotate(-16deg) translateX(-18px)}
+.fan i:nth-child(2){background-color:#3a0a1e;transform:rotate(-2deg)}
+.fan i:nth-child(3){background-color:#7a1f2b;transform:rotate(13deg) translateX(18px)}
+/* form art */
+.form{position:relative;height:130px}
+.form .sheet{position:absolute;inset:6px 14px 4px 14px;background:#fff;border-radius:12px;padding:12px 12px;box-shadow:0 10px 20px -8px rgba(0,0,0,.45);transform:rotate(4deg);display:grid;gap:7px;align-content:start}
+.form .sheet b{font:800 10px var(--body);letter-spacing:.04em;margin:0;color:var(--c)}
+.form .sheet u{display:block;height:7px;border-radius:4px;background:#eee}
+.form .sheet u:nth-child(3){width:70%}.form .sheet u:nth-child(5){width:55%}
+.form .stamp{position:absolute;right:2px;bottom:10px;transform:rotate(-14deg);border:3px solid var(--c);color:var(--c);background:#fff;border-radius:8px;font:800 12px var(--body);padding:3px 7px;letter-spacing:.06em}
+.t-bf .form{--c:var(--rose)}.t-gf .form{--c:var(--blue)}
+@media (max-width:360px){.tile{grid-template-columns:1fr 104px}.fan i{width:62px;height:88px;left:22px}}
+</style>
+  <a href="https://anurireigneth-boop.github.io/Between-Us-App/" class="tile t-bu">
+    <div><small>Card game for two</small><b>Between Us</b><span>12 decks of questions and dares for couples, besties, family and strangers.</span><em>Play</em></div>
+    <div class="fan" aria-hidden="true"><i>&amp;</i><i>♥</i><i>&amp;</i></div>
+  </a>
+  <a href="https://claude.ai/artifact/BHcpUZSj8xSs8QpdGYQ7F7" target="_blank" rel="noopener" class="tile t-bf">
+    <div><small>For the guys</small><b>Boyfriend Application</b><span>Think you can date her? Fill this first. Lying means instant rejection.</span><em>Apply</em></div>
+    <div class="form" aria-hidden="true"><div class="sheet"><b>BOYFRIEND FORM 2027</b><u></u><u></u><u></u><u></u></div><div class="stamp">APPROVED?</div></div>
+  </a>
+  <a href="https://claude.ai/artifact/Lq9hNH9WDTtQySzdNx46FK" target="_blank" rel="noopener" class="tile t-gf">
+    <div><small>For the ladies</small><b>Girlfriend Application</b><span>Your turn. Answer honestly, he'll know if you don't.</span><em>Apply</em></div>
+    <div class="form" aria-hidden="true"><div class="sheet"><b>GIRLFRIEND FORM 2027</b><u></u><u></u><u></u><u></u></div><div class="stamp">APPROVED?</div></div>
+  </a>
+
+<style>
+/* socials */
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.social{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;text-decoration:none;min-height:64px}
+.social svg{width:38px;height:38px;flex:none}
+.social b{display:block;font-size:15px;line-height:1.2}
+.social span{display:block;font-size:13px;color:var(--muted)}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 0}
+@media (max-width:380px){.socials{grid-template-columns:1fr}}
+</style>
+  <div class="socials">
+    <a class="social" href="https://youtube.com/playlist?list=PLdj2B9z9KNlo" target="_blank" rel="noopener">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#e62117"/><path d="M15.5 12.5v13l10.5-6.5z" fill="#fff"/></svg>
+      <div><b>YouTube</b><span>Between Us videos</span></div></a>
+    <a class="social" href="https://www.instagram.com/anuri_reigneth/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="38" height="38" rx="10" fill="url(#ig)"/><rect x="9" y="9" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="19" cy="19" r="4.8" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="25" cy="13" r="1.5" fill="#fff"/></svg>
+      <div><b>Instagram</b><span>@anuri_reigneth</span></div></a>
+  </div>
+  <p class="foot">Made by Añuri Reigneth</p>
+</main>
+
+
+</body>
+</html>

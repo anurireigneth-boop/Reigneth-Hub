@@ -1,0 +1,14 @@
+{
+  "name": "Añuri Reigneth Hub",
+  "short_name": "Reigneth Hub",
+  "description": "Pick a game: Between Us, the Boyfriend Application or the Girlfriend Application.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff4ea",
+  "theme_color": "#c2185b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
